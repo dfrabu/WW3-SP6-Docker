@@ -9,9 +9,10 @@ set -euo pipefail
 #   ./scripts/prepare_run.sh --threads 16
 #
 # Fontes automáticas (mais nova -> mais velha):
-#   1) GEBCO 2025
-#   2) GEBCO 2024 CF
-#   3) ETOPO 2022 60s bedrock
+#   1) GEBCO 2026
+#   2) GEBCO 2025
+#   3) GEBCO 2024 CF
+#   4) ETOPO 2022 60s bedrock
 # Se o arquivo já existir, não baixa novamente.
 
 DATA_DIR="./data"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Wrapper de compatibilidade: usa download_bathy.sh (GEBCO 2025 -> GEBCO 2024 -> ETOPO 2022).
+# Wrapper de compatibilidade: usa download_bathy.sh (GEBCO 2026 -> GEBCO 2025 -> GEBCO 2024 -> ETOPO 2022).
 # Não baixa novamente se o arquivo já existir.
 
 OUT_DIR="${1:-./data}"
