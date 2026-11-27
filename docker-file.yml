@@ -1,0 +1,26 @@
+# Docker Compose para rodar WAVEWATCH III (WW3) com física ST6, NetCDF e MPI
+# Uso:
+#   docker compose -f docker-file.yml build
+#   docker compose -f docker-file.yml run --rm ww3 bash
+#
+# Coloque seus arquivos de caso (ww3_*.inp, grade, vento, etc.) em ./work/
+
+services:
+  ww3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Tag/release do repositório NOAA-EMC/WW3
+        WW3_VERSION: "6.07.1"
+        # Switches de compilação do WW3. ST6 + NC4 + DIST MPI (F90 obrigatório no 6.07.x).
+        WW3_SWITCH: "F90 NOGRB NC4 DIST MPI PR3 UQ FLX4 LN1 ST6 STAB0 NL1 BT4 DB1 MLIM TR0 BS0 IC0 IS0 REF1 WNT2 WNX1 RWND CRT1 CRX1 XX0 O0 O1 O2 O3 O4 O5 O6 O7 O14 O15"
+    image: ww3-st6-mpi:6.07.1
+    container_name: ww3-st6-mpi
+    working_dir: /work
+    volumes:
+      - ./work:/work
+    stdin_open: true
+    tty: true
+    # Ajuste conforme os núcleos que deseja usar
+    # command: ["bash", "-lc", "cd /work/atlantic && mpirun --allow-run-as-root -np 10 ww3_shel"]
