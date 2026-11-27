@@ -95,11 +95,12 @@ Ele faz:
 
 1. verifica se já existe batimetria em `./data/`; **se existir, não baixa novamente**
 2. se não existir, tenta baixar na ordem **mais nova -> mais velha**:
+   - GEBCO 2026
    - GEBCO 2025
    - GEBCO 2024 CF
    - ETOPO 2022 60s bedrock
-3. usa `aria2c` com conexões paralelas (padrão: `nproc`, limitado a 16 por limitação do aria2) para acelerar o download
-4. gera `work/atlantic/bottom.dat` recortado/interpolado para a grade WW3 (`-110..30`, `-80..30`, `0.5°`)
+4. usa `aria2c` com conexões paralelas (padrão: `nproc`, limitado a 16 por limitação do aria2) para acelerar o download
+5. gera `work/atlantic/bottom.dat` recortado/interpolado para a grade WW3 (`-110..30`, `-80..30`, `0.5°`)
 
 Opções úteis:
 
