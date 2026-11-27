@@ -5,7 +5,7 @@ Este repositório/diretório contém uma configuração Docker para compilar e r
 O caso de exemplo foi preparado para:
 
 - domínio: `-110W .. 30E`, `-80S .. 30N` (quase todo o Atlântico)
-- resolução: `0.5° x 0.5°` (mais leve para teste)
+- resolução: `0.2° x 0.2°` (mais leve para teste)
 - janela: **72 horas** (dia atual + 72h de previsão; ajustar datas)
 - entrada de vento: arquivo NetCDF gerado a partir de saída **MONAN** (convertida para lat-lon)
 - batimetria: gerada a partir de **ETOPO/GEBCO** (realista), em formato `bottom.dat` do WW3
@@ -23,15 +23,15 @@ O caso de exemplo foi preparado para:
 ├── Dockerfile                   # Build WW3 6.07.1 (ST6, NC4, DIST MPI, -O3)
 ├── README.md
 ├── scripts/
-│   ├── download_bathy.sh        # Baixa batimetria: GEBCO 2025 -> GEBCO 2024 -> ETOPO 2022
+│   ├── download_bathy.sh        # Baixa batimetria: GEBCO 2026 -> GEBCO 2025
 │   ├── download_etopo.sh        # Wrapper de compatibilidade para download_bathy.sh
 │   ├── prepare_run.sh           # Item 2: garante batimetria e gera bottom.dat
 │   ├── prepare_wind.sh          # Item 3: baixa/recorta vento MONAN para grade WW3
-│   ├── prepare_bottom.py        # Gera bottom.dat do WW3 a partir de ETOPO/GEBCO
+│   ├── prepare_bottom.py        # Gera bottom.dat do WW3 a partir de GEBCO
 │   └── prepare_monan_wind.py    # Normaliza vento MONAN lat-lon para ww3_prnc
 └── work/
     └── atlantic/
-        ├── ww3_grid.inp         # Grade 0.5°
+        ├── ww3_grid.inp         # Grade 0.2°
         ├── ww3_shel.inp         # Rodada 72h, lê vento de arquivo
         ├── ww3_prnc_wind.inp    # Preprocessador de vento (ww3_prnc)
         ├── ww3_ounf.inp         # Pós-processamento NetCDF
@@ -45,7 +45,7 @@ O caso de exemplo foi preparado para:
 ## 2) Pré-requisitos
 
 - Docker + Docker Compose (`docker compose`)
-- Espaço em disco para imagem Docker e dados (ETOPO ~450 MB)
+- Espaço em disco para imagem Docker e dados (GEBCO 2026 ~7 GB)
 - Para preparar batimetria/vento fora do container: Python 3 com `xarray`, `numpy` e backend NetCDF (`netCDF4` ou `h5netcdf`)
 
 Exemplo (host):
@@ -58,7 +58,7 @@ python3 -m pip install xarray numpy netCDF4
 
 ## 3) Build da imagem Docker
 
-Na raiz do projeto (`/home/gerson/ww3`):
+Na raiz do projeto (`$HOME/ww3`):
 
 ```bash
 docker compose -f docker-file.yml build
@@ -97,8 +97,7 @@ Ele faz:
 2. se não existir, tenta baixar na ordem **mais nova -> mais velha**:
    - GEBCO 2026
    - GEBCO 2025
-   - GEBCO 2024 CF
-   - ETOPO 2022 60s bedrock
+   
 4. usa `aria2c` com conexões paralelas (padrão: `nproc`, limitado a 16 por limitação do aria2) para acelerar o download
 5. gera `work/atlantic/bottom.dat` recortado/interpolado para a grade WW3 (`-110..30`, `-80..30`, `0.5°`)
 
@@ -288,8 +287,9 @@ ls -lh work/atlantic/out_grd.ww3 work/atlantic/log.ww3 work/atlantic/ww3.*.nc
 ---
 
 ## 10) Referências úteis
-
+- Artigos importantes e manual WW3 na pasta "references"
 - WW3 (NOAA-EMC): https://github.com/NOAA-EMC/WW3
 - WW3 wiki: https://github.com/NOAA-EMC/WW3/wiki
-- ETOPO (NOAA NCEI): https://www.ncei.noaa.gov/products/etopo-global-relief-model
 - MONAN: https://github.com/monanadmin
+- GEBCO: https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid
+- 
