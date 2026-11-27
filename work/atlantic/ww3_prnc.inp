@@ -1,0 +1,32 @@
+$ -------------------------------------------------------------------- $
+$ WAVEWATCH III Field preprocessor input file - vento MONAN           $
+$ -------------------------------------------------------------------- $
+$ Major types of field and time flag
+$   Field types  :  WND   Winds.
+$   Format types :  LL    Field defined on regular longitude-latitude grid.
+$   Time flag    : T = time is included in file.
+$   Header flag  : T = header is added to file.
+$
+  'WND' 'LL' T T
+$
+$ Name of spatial dimensions in NetCDF (lon, lat)
+$ Ajuste para os nomes reais do seu arquivo MONAN convertido.
+$
+ longitude latitude
+$
+$ Variables to use (u, v). Ajuste se seu arquivo usa u10/v10.
+$
+  u10 v10
+$
+$ Additional time input ---------------------------------------------- $
+$ If time flag is .FALSE., give time of field in yyyymmdd hhmmss format.
+$
+$ Define data files -------------------------------------------------- $
+$ Arquivo NetCDF de vento na grade regular lat-lon.
+$ Para MONAN nativo (MPAS), converta antes para lat-lon (ex.: convert_mpas).
+$
+  'wind_monan_latlon.nc'
+$
+$ -------------------------------------------------------------------- $
+$ End of input file                                                    $
+$ -------------------------------------------------------------------- $

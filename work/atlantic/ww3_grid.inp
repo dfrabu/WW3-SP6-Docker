@@ -1,0 +1,53 @@
+$ -------------------------------------------------------------------- $
+$ WAVEWATCH III Grid preprocessor input file                           $
+$ Atlantic grid: -110W..30E, -80S..30N, 0.1 deg (~10 km)                        $
+$ -------------------------------------------------------------------- $
+  'ATLANTIC_05_TEST'
+$
+$ Frequency increment factor, first freq (Hz), nfreq, ndir, dir offset
+   1.1  0.04118  32  36  0.
+$
+$ Model flags: FLDRY FLCX FLCY FLCTH FLCK FLSOU
+   F T T T T T
+$
+$ Time steps (s): dtmax dtxy dtkth dtmin
+   600. 60. 200. 10.
+$
+$ Namelists ---------------------------------------------------------- $
+$ ST6 tunings (ajuste conforme calibração desejada):
+$  &SIN6 SINA0=0.04 SINWS=1 SINFC=6.0 /
+$  &SDS6 SDSET=T, SDSA1=4.75E-06, SDSA2=7.00E-05 /
+$  &SWL6 SWLB1=0.41E-02 /
+END OF NAMELISTS
+$
+$ Grid definition ---------------------------------------------------- $
+$ RECT, spherical lon/lat, no closure
+  'RECT'  T  'NONE'
+$ NX  NY  (lon: -110->30 by 0.1 = 1401; lat: -80->30 by 0.1 = 1101)
+  1401  1101
+$ SX  SY  scale_factor
+  0.1  0.1  1.0
+$ X0  Y0  scale_factor  (lon, lat of point (1,1), lower-left)
+  -110.0  -80.0  1.0
+$
+$ Bottom depth: ZLIM ZMIN unit scale IDLA IDFM format FROM filename
+$ ZLIM = -0.1 (land/sea cutoff), ZMIN = 10.0 (minimum model depth)
+$ IDLA=3 read top-to-bottom line-by-line, IDFM=1 free format
+  -0.1  10.0  20  1.0  3  1  '(....)'  'NAME'  'bottom.dat'
+$
+$ Subgrid obstruction map: none
+$
+$ Status map (FROM PART): all regular sea points for smoke test.
+$ Para bordas ativas (nesting/forcing), troque pontos de borda para 2.
+  10  3  1  '(....)'  'PART'  'mapsta.inp'
+$ No active boundary points / no excluded segments
+   0    0  F
+   0    0  F
+   0    0
+$
+$ Output boundary points: none
+   0.  0.  0.  0.  0
+$
+$ -------------------------------------------------------------------- $
+$ End of input file                                                    $
+$ -------------------------------------------------------------------- $

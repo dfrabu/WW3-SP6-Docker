@@ -1,0 +1,60 @@
+$ -------------------------------------------------------------------- $
+$ WAVEWATCH III shell input file - Atlantic 0.5deg, 72h window       $
+$ -------------------------------------------------------------------- $
+$ Define input to be used with F/T/C flag for use or nor or coupling and
+$ T/F flag for definition as a homogeneous field.
+$
+   F F     Water levels
+   F F     Currents
+   T F     Winds
+   F       Ice concentrations
+   F       Assimilation data : Mean parameters
+   F       Assimilation data : 1-D spectra
+   F       Assimilation data : 2-D spectra
+$
+$ Time frame of calculations ----------------------------------------- $
+$ Substitua as datas pela janela desejada (72h = 3 dias).
+$ Exemplo: 20261125 000000 a 20261128 000000 = 72h.
+   20261125 000000
+   20261128 000000
+$
+$ Output server mode (0/1/2/3). 1 é adequado para execução serial/single-node.
+   1
+$
+$ Field outputs ------------------------------------------------------ $
+$ Start, interval(s), end. 3600 = saída horária.
+   20261125 000000   3600  20261128 000000
+$ Namelist format: N followed by output field tags
+  N
+  DPT WND HS T01 T02 FP DIR SPR DP
+$
+$ Point output -------------------------------------------------------- $
+$ Start, interval(s), end
+   20261125 000000   3600  20261128 000000
+    -30.0   0.0  'EQ_30W    '
+    -20.0  10.0  'CVERDE    '
+    -40.0 -20.0  'S_ATL     '
+     0.0    0.0  'STOPSTRING'
+$
+$ Track output (T/F = formatted). Disabled.
+   20261125 000000   0  20261128 000000
+$
+$ Restart files ------------------------------------------------------ $
+$ Gera restart ao final da janela.
+   20261128 000000   3600  20261128 000000
+$
+$ Boundary data ------------------------------------------------------ $
+   20261125 000000   0  20261128 000000
+$
+$ Separated wave field data ------------------------------------------ $
+   20261125 000000   0  20261128 000000
+$
+$ Homogeneous field data --------------------------------------------- $
+$ Com WND = T F, ww3_shel lê o campo de vento preprocessado por ww3_prnc.
+$ Mantenha apenas STP aqui. Se quiser vento homogêneo, mude WND para T T
+$ e adicione uma linha 'WND' antes de 'STP'.
+   'STP'
+$
+$ -------------------------------------------------------------------- $
+$ End of input file                                                    $
+$ -------------------------------------------------------------------- $
