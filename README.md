@@ -8,7 +8,7 @@ O caso de exemplo foi preparado para:
 - resolução: `0.5° x 0.5°` (mais leve para teste)
 - janela: **72 horas** (dia atual + 72h de previsão; ajustar datas)
 - entrada de vento: arquivo NetCDF gerado a partir de saída **MONAN** (convertida para lat-lon)
-- batimetria: gerada a partir de **ETOPO/GEBCO** (realista), em formato `bottom.dat` do WW3
+- batimetria: gerada a partir de **GEBCO** (realista), em formato `bottom.dat` do WW3
 
 > **Importante**: os scripts e arquivos `.inp` são um ponto de partida. Para uso científico, valide switches ST6, batimetria, forçantes, time steps, bordas e calibração.
 
@@ -95,11 +95,12 @@ Ele faz:
 
 1. verifica se já existe batimetria em `./data/`; **se existir, não baixa novamente**
 2. se não existir, tenta baixar na ordem **mais nova -> mais velha**:
+   - GEBCO 2026
    - GEBCO 2025
    - GEBCO 2024 CF
    - ETOPO 2022 60s bedrock
-3. usa `aria2c` com conexões paralelas (padrão: `nproc`, limitado a 16 por limitação do aria2) para acelerar o download
-4. gera `work/atlantic/bottom.dat` recortado/interpolado para a grade WW3 (`-110..30`, `-80..30`, `0.5°`)
+4. usa `aria2c` com conexões paralelas (padrão: `nproc`, limitado a 16 por limitação do aria2) para acelerar o download
+5. gera `work/atlantic/bottom.dat` recortado/interpolado para a grade WW3 (`-110..30`, `-80..30`, `0.5°`)
 
 Opções úteis:
 
@@ -287,7 +288,7 @@ ls -lh work/atlantic/out_grd.ww3 work/atlantic/log.ww3 work/atlantic/ww3.*.nc
 ---
 
 ## 10) Referências úteis
-
+- Artigos do diretório de "references"
 - WW3 (NOAA-EMC): https://github.com/NOAA-EMC/WW3
 - WW3 wiki: https://github.com/NOAA-EMC/WW3/wiki
 - ETOPO (NOAA NCEI): https://www.ncei.noaa.gov/products/etopo-global-relief-model
